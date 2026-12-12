@@ -96,4 +96,35 @@ if "Hola" in text or "Adios" in text:
     print("Se encontro la palabra en el Texto")
 else:
     print("No se encontro la palabra en el texto.")
-     
+
+# Condicional <>
+edad = 20 
+if edad >= 18:
+    msj = "mayor de edad"
+else:
+    msj = "menor de edad"
+print(msj)
+
+
+msj = "es un adulto" if edad >= 18 else "es un niño"         
+print(msj)
+
+# Bucle con Break
+for n in range(5):
+    if n == 3:
+        print("se obtiene el valor de 3")
+        break
+    else:
+        print("sin break se ejecuta el else")
+
+# for each, while <>
+
+frutas = ["manzanas", "platanos", "uvas"]
+
+for f in frutas:
+    print(f"me gustan las: {f}")  
+
+contador = 1
+while contador <= 3:
+    print("numero:",contador)
+    contador += 1   
