@@ -8,22 +8,37 @@ def calcular_iva(dinero:float, iva: float) -> float:
 
 total = calcular_iva(precio, iva)
 print(f"Precio: {precio} \nIVA: {iva*100}% \nPrecio final: {total}")
-#________________________________________________________________________
 
-import functools
-print("--Decoradores--")
+print("_________________Ejercicio_02__________________")
+# Medir el tiempo al incio y al final del DECORADOR de una funcion
 
-def mi_decorador(func):
-    @functools.wraps(func)
-    def wrapper(*args, **kwargs):
-        print("Antes de la función")
-        resultado = func(*args, **kwargs)
-        print("Después de la función")
+from functools import wraps
+from datetime import datetime
+import time #from time import perf_counter
+
+def medir_tiempo(funcion):
+    @wraps(funcion)
+    
+    def funcion_modificada(*args, **kwargs):   
+        hora_inicio = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+        print(f"[{hora_inicio}] Antes de ejecutar la función")
+
+        inicio = time.perf_counter()
+        resultado = funcion(*args, **kwargs)
+        duracion = time.perf_counter() - inicio
+
+        hora_fin = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+        print(f"[{hora_fin}] Después de ejecutar la función")
+        print(f"Duracion de la ejecucion: {duracion:.4f} seg.")
+
         return resultado
-    return wrapper
+    return funcion_modificada
 
-@mi_decorador
-def saludar(nombre):
-    print(f"Hola, {nombre}")
 
-saludar("Mundo")
+@medir_tiempo
+def procesar_datos():
+    total = 0
+    for numero in range(1000):
+        total += numero
+    return total
+print(f"Resultado: {procesar_datos()}") 
