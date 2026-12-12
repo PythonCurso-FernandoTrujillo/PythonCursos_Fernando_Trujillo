@@ -1,3 +1,15 @@
+#<> precio final de un producto con iva. como python infiera tipos
+precio = 500
+iva = 0.16
+
+def calcular_iva(dinero:float, iva: float) -> float:
+    impuesto = dinero*iva
+    return dinero+impuesto
+
+total = calcular_iva(precio, iva)
+print(f"Precio: {precio} \nIVA: {iva*100}% \nPrecio final: {total}")
+#________________________________________________________________________
+
 import functools
 print("--Decoradores--")
 
