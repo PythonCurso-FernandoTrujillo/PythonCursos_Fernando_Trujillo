@@ -7,7 +7,11 @@ def calcular_iva(dinero:float, iva: float) -> float:
     return dinero+impuesto
 
 total = calcular_iva(precio, iva)
+<<<<<<< HEAD
 print(f"Precio: {precio} \nIVA: {iva*100:.0f}% \nPrecio final: {total}")
+=======
+print(f"Precio: {precio} \nIVA: {iva*100}% \nPrecio final: {total}")
+>>>>>>> c697656b9645e33912de563c8e4b1b124b2a5221
 
 print("_________________Ejercicio_02__________________")
 # Medir el tiempo al incio y al final del DECORADOR de una funcion
@@ -41,4 +45,8 @@ def procesar_datos():
     for numero in range(1000):
         total += numero
     return total
+<<<<<<< HEAD
 print(f"Resultado: {procesar_datos()}") 
+=======
+print(f"Resultado: {procesar_datos()}") 
+>>>>>>> c697656b9645e33912de563c8e4b1b124b2a5221

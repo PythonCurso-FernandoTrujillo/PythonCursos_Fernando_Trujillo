@@ -127,4 +127,8 @@ for f in frutas:
 contador = 1
 while contador <= 3:
     print("numero:",contador)
+<<<<<<< HEAD
     contador += 1            
+=======
+    contador += 1   
+>>>>>>> c697656b9645e33912de563c8e4b1b124b2a5221

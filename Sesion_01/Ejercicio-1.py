@@ -24,4 +24,8 @@ print("\n\tPrimeros dos Productos")
 c = 0
 while c < 2:
     print("PRIMEROS:", lista_prod[c])
+<<<<<<< HEAD
     c += 1
+=======
+    c += 1
+>>>>>>> c697656b9645e33912de563c8e4b1b124b2a5221
