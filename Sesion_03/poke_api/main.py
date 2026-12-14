@@ -1,0 +1,29 @@
+from paquete_uno import modulo1
+from paquete_uno import modulo2 as json_utils
+from paquete_dos import print_colored_message
+from paquete_dos.modulo1 import DatosPokemonError
+
+def main():
+    try:
+        result = modulo1.obtener_datos("https://pokeapi.co/api/v2/pokemon/1")
+
+        if result:
+                    print_colored_message("Datos obtenidos exitosamente: ", color='green')
+                    print_colored_message(f"Pokemon: {result['name']}", color='yellow')  
+                    print_colored_message(f"Altura: {result['height']}", color='yellow') 
+                    print_colored_message(f"Peso: {result['weight']}", color='yellow') 
+        
+                    json_utils.save_data_json(result, 'data.js')
+        
+        load_data = json_utils.load_data_json('data.json')
+        
+        if load_data:
+                    print_colored_message("Datos cargados desde el archivo json","blue")
+                    print_colored_message(f"URL de habilidades: {load_data['abilities'][0]['ability']['url']}", color='magenta')
+        
+    except DatosPokemonError as e:
+        print_colored_message(f"Error: {e}", color="red")
+
+        
+if __name__ == "__main__":
+     main()
